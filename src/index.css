@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-neon-bg: #C0FF00;
+  --color-neon-text: #C0FF00;
+  --color-card-bg: #1A1A1A;
+  --color-surface: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-white antialiased font-sans;
+  }
+}
+
+.card-bento {
+  @apply bg-card-bg rounded-[2rem] border border-white/5 p-6 transition-all duration-300;
+}
+
+.input-bento {
+  @apply bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:border-neon-bg focus:ring-1 focus:ring-neon-bg outline-none transition-all;
+  color-scheme: dark;
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px rgba(192, 255, 0, 0.3);
+}
+
+.progress-bar {
+  @apply bg-white/5 h-3 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply bg-neon-bg h-full transition-all duration-500 rounded-full;
+}

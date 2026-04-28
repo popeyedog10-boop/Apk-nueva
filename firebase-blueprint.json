@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Match": {
+      "title": "Match",
+      "description": "Details about a soccer match.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cancha": { "type": "string" },
+        "fecha": { "type": "string" },
+        "hora": { "type": "string" },
+        "precio": { "type": "number" },
+        "jugadoresNecesarios": { "type": "number" },
+        "intensidad": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cancha", "fecha", "hora", "precio", "jugadoresNecesarios", "intensidad"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "Information about a player in the team.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "posicion": { "type": "string" },
+        "dorsal": { "type": "string" },
+        "fotoUrl": { "type": "string" },
+        "statusConfirmacion": { "type": "boolean" },
+        "deudaPendiente": { "type": "number" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["nombre", "posicion", "dorsal", "statusConfirmacion", "deudaPendiente"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Financial summary for a specific match or team period.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "montoTotal": { "type": "number" },
+        "montoRecaudado": { "type": "number" },
+        "matchId": { "type": "string" }
+      },
+      "required": ["montoTotal", "montoRecaudado"]
+    }
+  },
+  "firestore": {
+    "/matches": {
+      "schema": "Match",
+      "description": "Collection of organized matches."
+    },
+    "/players": {
+      "schema": "Player",
+      "description": "Collection of team players."
+    },
+    "/payments": {
+      "schema": "Payment",
+      "description": "Financial tracking for matches."
+    }
+  }
+}
